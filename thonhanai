@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thỏ Nhân Ái – Nhật ký yêu thương</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #ffe9f0, #e3f6ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .app {
+      background: #ffffffdd;
+      backdrop-filter: blur(10px);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.15);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 60px; height: 60px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ffd1e3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: 0 0 0 3px #fff, 0 10px 18px rgba(0,0,0,0.1);
+    }
+    .avatar::before, .avatar::after {
+      content: "";
+      position: absolute;
+      width: 18px; height: 34px;
+      background: #ffe6f2;
+      border-radius: 50px;
+      top: -24px;
+      box-shadow: inset 0 0 0 2px #ffc1de;
+    }
+    .avatar::before { left: 6px; transform: rotate(-8deg); }
+    .avatar::after  { right: 6px; transform: rotate(8deg); }
+    .avatar span { font-size: 30px; }
+    .title { font-size: 20px; font-weight: bold; color: #ff4f8b; }
+    
+    .chat {
+      background: #fbfbff;
+      border-radius: 18px;
+      padding: 10px;
+      border: 1px solid #edf1ff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 350px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+    .msg { display: flex; }
+    .msg.me { justify-content: flex-end; }
+    .bubble {
+      max-width: 80%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: #ffebf5;
+      color: #333;
+      line-height: 1.4;
+    }
+    .msg.bot .bubble {
+      background: #eef5ff;
+      border-bottom-left-radius: 4px;
+    }
+    .msg.me .bubble {
+      background: #ffd7ec;
+      border-bottom-right-radius: 4px;
+    }
+    textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid #ddd;
+      padding: 8px 10px;
+      min-height: 60px;
+      font-size: 14px;
+    }
+    button {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #ff4f8b;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(255,79,139,0.35);
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+  <div class="header">
+    <div class="avatar"><span>🐰</span></div>
+    <div>
+      <div class="title">Thỏ Nhân Ái</div>
+      <div>Hãy kể cho Thỏ nghe điều tốt con đã làm nhé 💛</div>
+    </div>
+  </div>
+
+  <div class="chat" id="chatBox">
+    <div class="msg bot"><div class="bubble"><strong>Thỏ Nhân Ái:</strong><br>
+      Chào con! Hôm nay con muốn kể cho Thỏ nghe điều tử tế nào?</div></div>
+  </div>
+
+  <textarea id="userInput" placeholder="Con đã giúp ai? Con đã cảm ơn ai? Con muốn yêu thương ai?"></textarea>
+  <button onclick="sendMessage()">Gửi cho Thỏ</button>
+</div>
+
+<script>
+function addMessage(text, from="me") {
+  let chat = document.getElementById("chatBox");
+  let msg = document.createElement("div");
+  msg.className = "msg " + from;
+  msg.innerHTML = `<div class="bubble">${text}</div>`;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function botReply(userText) {
+  let reply = "";
+
+  let t = userText.toLowerCase();
+  if (t.includes("giúp") || t.includes("nhặt") || t.includes("chia")) {
+    reply = "🐰 Con đã giúp đỡ người khác, Thỏ rất tự hào về con! 💛";
+  } else if (t.includes("cảm ơn")) {
+    reply = "🌟 Con biết nói lời cảm ơn, trái tim con thật đẹp!";
+  } else if (t.includes("xin lỗi")) {
+    reply = "💖 Dám xin lỗi là điều rất can đảm, Thỏ khen con!";
+  } else if (t.includes("yêu") || t.includes("thương")) {
+    reply = "🥰 Con gửi yêu thương cho người khác – thật là đáng quý!";
+  } else {
+    reply = "✨ Thỏ đã đọc hết rồi! Con thật tử tế. Tuần tới hãy làm thêm 1 việc tốt nữa nhé!";
+  }
+
+  setTimeout(() => addMessage(`<strong>Thỏ Nhân Ái:</strong><br>${reply}`, "bot"), 500);
+}
+
+function sendMessage() {
+  let input = document.getElementById("userInput");
+  let text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "me");
+  botReply(text);
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
